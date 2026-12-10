@@ -135,6 +135,9 @@ Skills teach an agent to build on ObjectsGrid well; the server gives it the tool
 | [`objectsgrid-modeling`](skills/objectsgrid-modeling/SKILL.md) | Choosing Schema.org types for a business, references or embedded values, GenericObject, JSONObject or Enum |
 | [`objectsgrid-commerce`](skills/objectsgrid-commerce/SKILL.md) | Products, offers, stock, carts, checkout, discount codes, payments, returns, return and shipping policies |
 | [`objectsgrid-app-integration`](skills/objectsgrid-app-integration/SKILL.md) | Calling the API from app code: tokens and API keys, GraphQL and REST, concurrency, webhooks, errors, usage |
+| [`objectsgrid-bookings`](skills/objectsgrid-bookings/SKILL.md) | Services, staff and working hours, free slots, appointments without double bookings, events, tickets, memberships, check-ins |
+| [`objectsgrid-hospitality`](skills/objectsgrid-hospitality/SKILL.md) | Restaurant menus with diets and allergens, tables, hotel rooms and rentals, nightly prices, stays without double bookings |
+| [`objectsgrid-messaging`](skills/objectsgrid-messaging/SKILL.md) | Conversations and messages, questions and answers, wishlists and curated lists |
 
 In Claude Code, copy a skill's folder into `~/.claude/skills/` or your project's `.claude/skills/`.
 
