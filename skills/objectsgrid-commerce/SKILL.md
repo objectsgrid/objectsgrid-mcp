@@ -58,7 +58,8 @@ A Cart's lines name an Offer and a quantity, at most 100:
 ## Checkout
 
 `checkout_cart` (`POST /carts/{id}/checkout`, GraphQL `checkoutCart`) turns the cart into an Order with the fields
-the cart lacks: `orderNumber`, `billingAddress`, `orderDelivery`, and `customer` for a guest.
+the cart lacks: `orderNumber`, `billingAddress`, `orderDelivery`, and `customer` for a guest. The Order needs
+a `seller`: put it on the cart, or send it here.
 
 - The Order keeps the cart's id, and its `acceptedOffer` names each Offer at the version read, so the price the
   shopper saw stays readable.
