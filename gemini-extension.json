@@ -1,0 +1,22 @@
+{
+  "name": "objectsgrid",
+  "version": "1.0.0",
+  "description": "Store, query and change business objects (products, orders, bookings, people) on ObjectsGrid.",
+  "mcpServers": {
+    "objectsgrid": {
+      "httpUrl": "https://mcp.objectsgrid.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OBJECTSGRID_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "API key",
+      "description": "An ObjectsGrid API key: the user key, or a service account's. Without one, only list_types, describe_type, create_organization_account and lookup_reference_data work.",
+      "envVar": "OBJECTSGRID_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "contextFileName": "GEMINI.md"
+}

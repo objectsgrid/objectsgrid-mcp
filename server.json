@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.objectsgrid/mcp",
+  "title": "ObjectsGrid",
+  "description": "Store, query and change business objects (products, orders, bookings, people) on ObjectsGrid.",
+  "version": "1.0.0",
+  "websiteUrl": "https://objectsgrid.com/docs/guides/connect-an-ai-agent/",
+  "repository": {
+    "url": "https://github.com/objectsgrid/objectsgrid-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://objectsgrid.com/assets/images/favicon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.objectsgrid.com/mcp"
+    }
+  ]
+}
