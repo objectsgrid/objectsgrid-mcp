@@ -135,3 +135,7 @@ It holds the server's listing: `server.json` for the
 
 [support@objectsgrid.com](mailto:support@objectsgrid.com). Security reports:
 [security.txt](https://objectsgrid.com/.well-known/security.txt).
+
+## License
+
+[MIT](LICENSE)
