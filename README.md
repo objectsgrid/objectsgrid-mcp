@@ -125,11 +125,24 @@ A tool call is billed as the API requests it makes: the first 50,000 requests a 
 request, never more than your spending cap. `list_types`, `describe_type` and `lookup_reference_data` are free. See
 [Pricing](https://objectsgrid.com/pricing/).
 
+## Skills
+
+Skills teach an agent to build on ObjectsGrid well; the server gives it the tools. Each is a `SKILL.md` in
+[`skills/`](skills):
+
+| Skill | Teaches |
+|---|---|
+| [`objectsgrid-modeling`](skills/objectsgrid-modeling/SKILL.md) | Choosing Schema.org types for a business, references or embedded values, GenericObject, JSONObject or Enum |
+| [`objectsgrid-commerce`](skills/objectsgrid-commerce/SKILL.md) | Products, offers, stock, carts, checkout, discount codes, payments, returns, return and shipping policies |
+| [`objectsgrid-app-integration`](skills/objectsgrid-app-integration/SKILL.md) | Calling the API from app code: tokens and API keys, GraphQL and REST, concurrency, webhooks, errors, usage |
+
+In Claude Code, copy a skill's folder into `~/.claude/skills/` or your project's `.claude/skills/`.
+
 ## This repository
 
 It holds the server's listing: `server.json` for the
-[MCP Registry](https://registry.modelcontextprotocol.io) (`com.objectsgrid/mcp`) and `gemini-extension.json` with
-`GEMINI.md` for Gemini CLI. The server itself is hosted by ObjectsGrid.
+[MCP Registry](https://registry.modelcontextprotocol.io) (`com.objectsgrid/mcp`) `gemini-extension.json` with
+`GEMINI.md` for Gemini CLI, and the skills. The server itself is hosted by ObjectsGrid.
 
 ## Support
 
