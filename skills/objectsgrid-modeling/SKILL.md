@@ -72,7 +72,7 @@ refused.
 
 Every object has `tags`, name and value pairs that the account's ABAC policy decides on, such as
 `{"name": "department", "val": "marketing"}`. Decide them while modeling: who may read and change what follows from
-them. At most 50 per object.
+them. At most 50 per object. The objectsgrid-access-control skill writes the policy and checks it.
 
 ## 5. When no built-in type fits
 

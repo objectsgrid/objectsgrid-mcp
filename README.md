@@ -107,6 +107,7 @@ the person who will own it: opening it and signing in with Google or Apple makes
 | `get_json_ld` | yes | An object's Schema.org JSON-LD document |
 | `evaluate_feature_flags` | yes | An application's feature flags for one user |
 | `run_graphql` | yes | Any GraphQL query or mutation |
+| `check_access` | yes | Whether a request would be allowed, without sending it: the policy's decision, the rules that held, the hidden fields; administrators also check others and draft policies |
 | `get_usage` | yes | This month's billable requests and the spending cap |
 | `search_logs` | yes | Access log entries, or the LogEvents your apps sent |
 | `get_error_detail` | yes | What went wrong behind an error |
@@ -138,6 +139,7 @@ Skills teach an agent to build on ObjectsGrid well; the server gives it the tool
 | [`objectsgrid-bookings`](skills/objectsgrid-bookings/SKILL.md) | Services, staff and working hours, free slots, appointments without double bookings, events, tickets, memberships, check-ins |
 | [`objectsgrid-hospitality`](skills/objectsgrid-hospitality/SKILL.md) | Restaurant menus with diets and allergens, tables, hotel rooms and rentals, nightly prices, stays without double bookings |
 | [`objectsgrid-messaging`](skills/objectsgrid-messaging/SKILL.md) | Conversations and messages, questions and answers, wishlists and curated lists |
+| [`objectsgrid-access-control`](skills/objectsgrid-access-control/SKILL.md) | Tags on accounts and objects, ABAC policy rules at both stages, retag, hidden fields, and checking every policy change with `check_access` before it goes live |
 
 In Claude Code, copy a skill's folder into `~/.claude/skills/` or your project's `.claude/skills/`.
 

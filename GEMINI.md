@@ -10,6 +10,8 @@ offers, orders, carts, reservations, events, people, messages and more), shaped 
 - `update_object` and `delete_object` take the version you read: read the object first, and read it again if a write
   is refused because it changed.
 - Personal fields are left out of lists: read them with `get_object`.
+- Before changing the access policy, check the requests that matter with `check_access` and the draft: who must
+  still get in, and who must not.
 - Every error carries a `hint` with what to do next, and a `traceId` that `get_error_detail` explains.
 - Tool calls are billed as the API requests they make, up to the account's spending cap. `list_types`,
   `describe_type` and `lookup_reference_data` are free.
