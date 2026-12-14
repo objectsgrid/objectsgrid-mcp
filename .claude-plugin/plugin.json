@@ -1,0 +1,21 @@
+{
+  "name": "objectsgrid",
+  "version": "1.0.0",
+  "description": "Store, query and change business objects (products, orders, bookings, people) on ObjectsGrid. Its tools can create, change and delete objects, email account binding links, create webhooks, publish objects to the public API key, and change service accounts, the access policy and sign-in providers; see the README.",
+  "author": {
+    "name": "ObjectsGrid",
+    "url": "https://objectsgrid.com"
+  },
+  "homepage": "https://objectsgrid.com/docs/guides/connect-an-ai-agent/",
+  "repository": "https://github.com/objectsgrid/objectsgrid-mcp",
+  "privacyPolicyUrl": "https://objectsgrid.com/legal/privacy/",
+  "license": "MIT",
+  "keywords": [
+    "backend",
+    "database",
+    "schema.org",
+    "commerce",
+    "bookings",
+    "access-control"
+  ]
+}

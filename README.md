@@ -115,6 +115,30 @@ the person who will own it: opening it and signing in with Google or Apple makes
 Resources: the object catalog (`objectsgrid://catalog`), each type's JSON Schema (`objectsgrid://schema/{type}`) and
 the GraphQL schema (`objectsgrid://graphql/schema`).
 
+## What the tools can send, publish, delete, pay or change access to
+
+Most tools only read. These can act beyond the conversation, always within what the connected key or person may do
+under the account's access policy:
+
+- **Send email.** `create_organization_account` with an `email`, and `get_binding_link` with an `email`, send that
+  address a link that lets its owner become the account's administrator. They never send API keys.
+- **Send data to other servers.** `run_graphql` can create a Webhook (`createWebhook`); ObjectsGrid then posts the
+  account's object events, signed, to the HTTPS address it names.
+- **Publish.** `create_objects` and `update_object` can tag an object `visibility: public`; anyone with the account's
+  public API key, such as visitors of its website, can then read it.
+- **Delete.** `delete_object` deletes one object for good: earlier versions stay readable, but it can't be brought
+  back. `run_graphql` can run delete mutations too. Every delete names the version the agent read, so it never
+  deletes a newer change it hasn't seen.
+- **Change access.** `create_objects`, `update_object` and `delete_object` can create, change or remove service
+  accounts (each holds an API key) and change user accounts' tags, which the access policy decides on. `run_graphql`
+  can also change the access policy itself (`updateABACPolicy`), the account's sign-in providers
+  (`identityProviders`) and its spending cap. `create_organization_account` creates a new account with three new API
+  keys. Only an administrator's key may change the access policy, roles or sign-in providers.
+- **Pay.** No tool moves money. `checkout_cart` turns a Cart into an Order, and PayActions record payments your
+  payment provider took; billing for ObjectsGrid itself is done by an administrator in the admin site.
+
+Each tool declares whether it only reads (MCP tool annotations), so a client can ask before running one that doesn't.
+
 ## Regions
 
 You don't choose a region when you connect: each key belongs to an account in the EU or the US, and your requests
