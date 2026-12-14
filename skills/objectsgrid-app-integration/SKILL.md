@@ -5,16 +5,16 @@ description: Call the ObjectsGrid API from app code, covering access points, sig
 
 # Calling ObjectsGrid from an app
 
-ObjectsGrid has no SDK to install: any HTTP client and any OAuth 2.0 client library work. Two things every request
-carries:
+ObjectsGrid has no SDK to install: any HTTP client and any OAuth 2.0 client library work. Every request carries its
+credential:
 
 ```http
 Authorization: Bearer <access token or API key>
-X-ObjectsGrid-AccessPoint: EU
 ```
 
-The access point, `EU` or `US`, is the Organization Account's region. Send it on every request, token requests
-included; a wrong one answers `404` or `invalid_request`. The API is `https://apis.objectsgrid.com`.
+The API is `https://apis.objectsgrid.com`. The Organization Account's region (its access point, `EU` or `US`) is
+chosen once, when the account is created, and never sent again: access tokens and API keys carry it, and token
+requests find it from `client_id` or the refresh token.
 
 ## Credentials: one per kind of caller
 
@@ -57,7 +57,7 @@ Accounts, policies, webhooks, usage and access logs are REST only. Lists take `w
 
 ```bash
 curl -X PATCH https://apis.objectsgrid.com/products/<id> \
-  -H 'X-ObjectsGrid-AccessPoint: EU' -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' -H 'If-Match: "1763025002419837"' \
   -d '{"color": "Green"}'
 ```
@@ -112,22 +112,20 @@ their hour, and ask GraphQL for only the fields shown.
 ## Worked example: a Node.js backend lists products
 
 ```javascript
-const AP = "EU", API = "https://apis.objectsgrid.com";
+const API = "https://apis.objectsgrid.com";
 let token, expires = 0;
 async function accessToken() {                       // reuse for the hour, renew 5 minutes early
   if (Date.now() < expires - 300_000) return token;
   const r = await fetch(`${API}/oauth2/token`, {
     method: "POST",
-    headers: { "X-ObjectsGrid-AccessPoint": AP,
-               Authorization: "Basic " + btoa(`${process.env.OG_CLIENT_ID}:${process.env.OG_CLIENT_SECRET}`) },
+    headers: { Authorization: "Basic " + btoa(`${process.env.OG_CLIENT_ID}:${process.env.OG_CLIENT_SECRET}`) },
     body: new URLSearchParams({ grant_type: "client_credentials" }) });
   const t = await r.json(); token = t.access_token; expires = Date.now() + t.expires_in * 1000;
   return token;
 }
 const r = await fetch(`${API}/graphql`, {
   method: "POST",
-  headers: { "X-ObjectsGrid-AccessPoint": AP, Authorization: `Bearer ${await accessToken()}`,
-             "Content-Type": "application/json" },
+  headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },
   body: JSON.stringify({ query: "{ products(first: 20) { items { id sku } pageInfo { endCursor hasNextPage } } }" }) });
 const { data, errors } = await r.json();
 if (errors) console.error(errors[0].extensions?.errorCode, r.headers.get("X-ObjectsGrid-Trace-Id"));
